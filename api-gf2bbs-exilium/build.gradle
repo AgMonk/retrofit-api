@@ -1,0 +1,6 @@
+// 独立版本号, 覆盖根 build.gradle 的统一 0.0.1 (注意: 根的 snapshot 开关不生效)
+version = '0.0.8'
+
+dependencies {
+    api project(":common-retrofit")
+}

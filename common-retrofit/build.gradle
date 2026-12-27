@@ -1,0 +1,10 @@
+dependencies {
+    var retrofitVersion = "2.11.0"
+    // http客户端
+    api "com.squareup.okhttp3:okhttp:5.0.0-alpha.14"
+    // retrofit 接口封装
+    api "com.squareup.retrofit2:retrofit:${retrofitVersion}"
+    api "com.squareup.retrofit2:converter-jackson:${retrofitVersion}"
+
+    api project(":common-jackson")
+}

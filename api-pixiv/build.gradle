@@ -1,0 +1,7 @@
+dependencies {
+    api project(":common-retrofit")
+    api "org.jsoup:jsoup:${jsoupVersion}"
+
+    // https://mvnrepository.com/artifact/com.madgag/animated-gif-lib
+    implementation 'com.madgag:animated-gif-lib:1.4'
+}

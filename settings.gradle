@@ -1,0 +1,29 @@
+pluginManagement {
+    repositories {
+        mavenLocal()
+        maven { url 'https://www.jitpack.io' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url 'https://maven.aliyun.com/repository/spring-plugin' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/jcenter' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+}
+rootProject.name = 'retrofit-api'
+include 'common-jackson'
+include 'common-retrofit'
+include 'api-pixiv'
+include 'api-exhentai'
+include 'api-exhentai-tag-translation'
+include 'api-github-rest'
+include 'api-fanbox'
+include 'api-iwara'
+include 'api-aria2'
+include 'api-gf2bbs-exilium'
+include 'api-gitee-rest'

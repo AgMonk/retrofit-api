@@ -1,0 +1,6 @@
+dependencies {
+    api project(":common-retrofit")
+//    api "org.jsoup:jsoup:${jsoupVersion}"
+    api "com.auth0:java-jwt:${javaJwtVersion}"
+
+}

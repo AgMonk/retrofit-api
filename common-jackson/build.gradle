@@ -1,0 +1,5 @@
+dependencies {
+    var jacksonVersion = "2.18.2"
+    api "com.fasterxml.jackson.core:jackson-core:${jacksonVersion}"
+    api "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${jacksonVersion}"
+}

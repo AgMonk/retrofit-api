@@ -1,0 +1,4 @@
+dependencies {
+    api project(":common-retrofit")
+    api "org.jetbrains.kotlin:kotlin-reflect:${kotlinReflectVersion}"
+}

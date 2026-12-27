@@ -1,0 +1,118 @@
+plugins {
+    id 'maven-publish'
+    id 'java-library'
+    id 'org.jetbrains.kotlin.jvm' version '2.1.0'
+}
+
+ext {
+    jsoupVersion = '1.18.3'
+    javaJwtVersion = '4.5.0'
+    kotlinReflectVersion = "2.1.10"
+}
+
+repositories {
+    mavenLocal()
+    maven { url 'https://maven.aliyun.com/repository/public/' }
+    maven { url 'https://maven.aliyun.com/repository/spring/' }
+    maven { url 'https://maven.aliyun.com/repository/google/' }
+    maven { url 'https://maven.aliyun.com/repository/gradle-plugin/' }
+    maven { url 'https://maven.aliyun.com/repository/spring-plugin/' }
+    maven { url 'https://maven.aliyun.com/repository/grails-core/' }
+    maven { url 'https://maven.aliyun.com/repository/apache-snapshots/' }
+    maven { url 'https://maven.aliyun.com/nexus/content/groups/public/' }
+    maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
+    maven { url "https://www.jitpack.io" }
+    maven { url 'https://repo1.maven.org/maven2/' }
+    mavenCentral()
+}
+
+
+// 为所有模块配置
+subprojects {
+    // 是否为快照版本
+    var snapshot = false
+    // 是否发布到项目目录
+    var publishToRepo = false
+
+    group = 'kot.gin.retrofit'
+    version = '0.0.1' + (snapshot ? "-SNAPSHOT" : "")
+
+    //  插件
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
+    apply plugin: 'org.jetbrains.kotlin.jvm'
+
+
+    java {
+        withJavadocJar()
+        //打包版本
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    //打包源码任务
+    tasks.register('sourcesJar', Jar) {
+        from sourceSets.main.allSource
+        archiveClassifier = 'sources'
+    }
+
+    // 发布配置
+    publishing {
+        publications {
+            myPublish(MavenPublication) {
+                from components.java
+                artifact sourcesJar
+
+                versionMapping {
+                    usage('java-api') {
+                        fromResolutionOf('runtimeClasspath')
+                    }
+                    usage('java-runtime') {
+                        fromResolutionResult()
+                    }
+                }
+            }
+        }
+
+        // 发布到的仓库
+        repositories {
+            mavenLocal()
+            if (publishToRepo) {
+                maven {
+                    // 根据版本后缀决定打包到那个目录
+                    name 'project'
+                    def rUrl = rootProject.layout.projectDirectory.dir("repo/releases")
+                    def sUrl = rootProject.layout.projectDirectory.dir("repo/snapshots")
+                    url snapshot ? sUrl : rUrl
+                }
+            }
+        }
+    }
+    //   远程仓库
+    repositories {
+        mavenLocal()
+        maven { url 'https://maven.aliyun.com/repository/public/' }
+        maven { url 'https://maven.aliyun.com/repository/spring/' }
+        maven { url 'https://maven.aliyun.com/repository/google/' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin/' }
+        maven { url 'https://maven.aliyun.com/repository/spring-plugin/' }
+        maven { url 'https://maven.aliyun.com/repository/grails-core/' }
+        maven { url 'https://maven.aliyun.com/repository/apache-snapshots/' }
+        maven { url 'https://maven.aliyun.com/nexus/content/groups/public/' }
+        maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
+        maven { url "https://www.jitpack.io" }
+        maven { url 'https://repo1.maven.org/maven2/' }
+        mavenCentral()
+    }
+
+    dependencies {
+        testImplementation 'org.jetbrains.kotlin:kotlin-test'
+    }
+
+    test {
+        useJUnitPlatform()
+    }
+    kotlin {
+        jvmToolchain(17)
+    }
+}
